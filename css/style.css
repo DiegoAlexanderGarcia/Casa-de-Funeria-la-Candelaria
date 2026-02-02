@@ -1,0 +1,227 @@
+/* ================= VARIABLES DE COLOR ================= */
+:root {
+    --azul-oscuro: #0B2C4D;
+    --dorado: #C9A24D;
+    --blanco: #FFFFFF;
+    --gris-claro: #F2F2F2;
+    --texto: #333;
+}
+
+/* ================= ESTILOS GENERALES ================= */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo-area {
+    display: flex;
+    align-items: center;
+}   
+
+.logo {
+    width: 80px;
+    margin-right: 10px;
+}
+
+.Titulo {
+    font-size: 24px;
+    margin: 0;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+/* ================= HERO ================= */
+.hero {
+    background: linear-gradient(rgba(11,44,77,0.8), rgba(11,44,77,0.8)), url('../img/hero.jpg') center/cover;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+/* ================= SECCIONES ================= */
+.section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.bg-light {
+    background: var(--gris-claro);
+}
+
+/* ================= TARJETAS ================= */
+.grid-3 {
+    display: grid;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-left: 4px solid var(--dorado);
+}
+
+/* ================= PLANES ================= */
+.tabla-planes {
+    display: grid;
+    gap: 20px;
+}
+
+.plan {
+    padding: 20px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.destacado {
+    border: 2px solid var(--dorado);
+}
+
+/* ================= BOTONES ================= */
+.btn-primary {
+    background: var(--dorado);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+/* ================= CONTACTO ================= */
+.contact-grid {
+    display: grid;
+    gap: 30px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: var(--azul-oscuro);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(min-width:768px){
+    .grid-3 { grid-template-columns: repeat(3,1fr); }
+    .tabla-planes { grid-template-columns: repeat(3,1fr); }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+/* ================= ANIMACIONES SUAVES ================= */
+
+/* Aparición progresiva de secciones */
+.section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efecto hover elegante */
+.card, .plan {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover, .plan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================= MENÚ MÓVIL ================= */
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Estilo móvil */
+@media(max-width:768px){
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: var(--azul-oscuro);
+        flex-direction: column;
+        width: 200px;
+        text-align: right;
+        padding: 20px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+/* ================= FIN DEL CSS ================= */
